@@ -1,0 +1,44 @@
+﻿<Window x:Class="Employees.Presentation.Views.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Employees.Presentation.Views"
+        Title="Employees" Height="500" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button Content="Load CSV"
+                Command="{Binding LoadCsvCommand}"
+                Width="150" Height="40"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,10"/>
+
+        <GroupBox Header="Longest Working Pair Projects"
+                  Grid.Row="1"
+                  FontWeight="Bold"
+                  Visibility="{Binding HasResults, Converter={StaticResource BoolToVisibilityConverter}}">
+            <DataGrid ItemsSource="{Binding Results}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      HeadersVisibility="Column"
+                      Margin="5"
+                      IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Employee ID #1" Binding="{Binding Employee1}" Width="*"/>
+                    <DataGridTextColumn Header="Employee ID #2" Binding="{Binding Employee2}" Width="*"/>
+                    <DataGridTextColumn Header="Project ID" Binding="{Binding ProjectId}" Width="*"/>
+                    <DataGridTextColumn Header="Days Worked" Binding="{Binding DaysWorked}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Window>
+
